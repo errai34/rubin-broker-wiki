@@ -50,8 +50,8 @@ export default function Home(): ReactNode {
           <h1>Living Rubin broker wiki</h1>
           <p className={styles.lede}>
             A compact, source-backed guide for scientists comparing Rubin/LSST
-            alert brokers. The goal is not to advertise brokers. It is to help
-            users answer practical research questions quickly.
+            alert brokers. The goal is to help users answer practical research
+            questions quickly.
           </p>
           <p className={styles.supporting}>
             In practice, the first questions are usually simple: which broker

@@ -204,7 +204,7 @@ const brokers: BrokerRecord[] = [
     ],
     "confidence": "likely-needs-confirmation",
     "last_updated": "2026-04-24",
-    "notes": "Babamul is channel-centric: it aims to reduce the Rubin firehose into smaller science-ready streams that local tools and inference workflows can consume."
+    "notes": "Babamul is channel-centric: it aims to turn the full Rubin alert stream into smaller science-ready streams that local tools and inference workflows can consume."
   },
   {
     "title": "Fink",

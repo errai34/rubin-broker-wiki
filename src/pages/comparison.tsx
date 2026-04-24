@@ -19,7 +19,7 @@ export default function ComparisonPage(): ReactNode {
             the broker page once.
           </p>
           <p className={styles.note}>
-            For more than a yes/no capability flag, read the{' '}
+            For detail on product shape and access paths, read the{' '}
             <Link to="/rubin-interface">
               Rubin interface guide
             </Link>{' '}

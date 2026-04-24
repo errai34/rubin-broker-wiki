@@ -73,7 +73,7 @@ ALeRCE turns alert streams into a dynamic catalog of objects with aggregated det
 | feature layer | The light-curve classifier uses corrected or uncorrected photometry plus 174 engineered features. The feature set includes time-series behavior and contextual information. |
 | model timing | The stamp model can run early because it uses cutouts and alert metadata. The light-curve model waits until enough detections exist to make feature extraction meaningful. |
 | repo clues | The public repo names make the pipeline shape explicit: `sorting_hat_step`, `stamp_classifier_step`, `lightcurve-step`, `correction_step`, `magstats_step`, `xmatch_step`, `feature_step`, `lc_classification_step`, `s3_step`, `watchlist_step`, and `scribe`. |
-| user-facing output | The useful technical product is not just a class label. It is the combination of object history, features, probability tables, stamps, and crossmatch context. |
+| user-facing output | The technical product combines object history, features, probability tables, stamps, and crossmatch context. |
 
 ## How to use it
 
@@ -95,7 +95,7 @@ ALeRCE turns alert streams into a dynamic catalog of objects with aggregated det
 | variable stars | Likely | The light-curve classifier and feature tables are aligned with periodic and stochastic variability work. |
 | solar system | Unknown | Solar-system-specific workflows are not documented publicly. |
 
-## Watch out for
+## Notes for users
 
 - Treat ALeRCE as object-catalog first, raw-packet service second.
 - The public technical story is strongest for the ZTF-facing stack; Rubin operations may expose the same concepts through different services or schemas.

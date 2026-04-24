@@ -3,7 +3,7 @@ title: Rubin Alert-Stream Interface
 slug: /rubin-interface
 ---
 
-Rubin alert brokers sit between the observatory alert stream and the scientist's workflow. They do not all expose the same layer of the stream. This page gives the basic map: what comes from Rubin, what brokers add, and why two brokers with the same checkbox can still feel very different to use.
+Rubin alert brokers sit between the observatory alert stream and the scientist's workflow. Each broker emphasizes a different layer of the stream. This page gives the basic map: what comes from Rubin, what brokers add, and how similar capability labels can correspond to different user-facing products.
 
 For definitions of terms like packet, cutout, crossmatch, tag, locus, Kafka, Pub/Sub, and Avro, see the [glossary](/glossary).
 
@@ -34,9 +34,9 @@ The main tradeoff is packet fidelity versus broker-added value:
 | [SNAPS](/brokers/snaps) | Downstream solar-system broker. | Domain portal and planned API. | Solar-system derived properties, color/light-curve measures, outlier discovery. |
 | [POI Broker](/brokers/poi-broker) | Downstream variable-star broker from ANTARES subsets. | Portal over variable-star candidates. | Complete light curves, feature histories, crossmatches, cutout thumbnails. |
 
-## Classification is not one thing
+## Classification Products Vary
 
-| Pattern | Brokers using it | What users actually get |
+| Pattern | Brokers using it | User-facing product |
 | --- | --- | --- |
 | Fixed broker-side model stack | ALeRCE. | Named model families, class taxonomies, and probabilities. |
 | Alert-level score and tag layer | Fink, partly Pitt-Google. | Several tags or score fields attached to alerts or derived streams rather than one final object class. |
@@ -44,9 +44,9 @@ The main tradeoff is packet fidelity versus broker-added value:
 | Programmable filter logic | ANTARES, AMPEL, Babamul. | Team- or channel-defined logic that can write tags, properties, or science records. |
 | Domain-derived properties | SNAPS, POI Broker. | Solar-system or variable-star features, histories, and outlier/classification panels. |
 
-The useful question is not "does it classify?" Ask what comes back: a calibrated probability vector, a hard class, a context tag, a score field, a filter-defined property, or only a portal summary.
+For classification, the most useful detail is the product shape: a calibrated probability vector, a hard class, a context tag, a score field, a filter-defined property, or a portal summary.
 
-## Crossmatch is also not one thing
+## Crossmatch Products Vary
 
 | Broker | Crossmatch/context character |
 | --- | --- |
@@ -65,7 +65,7 @@ The useful question is not "does it classify?" Ask what comes back: a calibrated
 | Question | Short answer |
 | --- | --- |
 | Are cutouts in Rubin alert packets? | Yes. Rubin prompt-products documentation describes science, template, and difference postage stamps in alert packets. |
-| Should users assume every broker exposes cutouts? | No. Some brokers use cutouts internally, some expose them, and some public docs do not specify user-facing cutout access. Lasair is a useful caution: object/API views can expose cutout links, while its full-alert Kafka records exclude cutout images. |
+| Does every broker expose cutouts in the same way? | Cutout availability depends on the broker service. Some brokers use cutouts internally, some expose them directly, and some public docs do not specify user-facing cutout access. Lasair is a useful example: object/API views can expose cutout links, while its full-alert Kafka records exclude cutout images. |
 | Which broker is clearest on raw packet access here? | Pitt-Google is the clearest in this guide because its public docs describe original alert bytes, Avro archives, and cutouts. Fink also documents full-packet-style data transfer, while Lasair documents selected full-alert Kafka records without cutout images. |
 | When should users prefer broker access? | When they want fast filtering, crossmatches, tags, classifications, or domain-specific candidate streams. |
 | When should users prefer packet-level access? | When exact payload fidelity, custom image/feature extraction, or independent model building matters more than broker-added context. |

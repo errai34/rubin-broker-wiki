@@ -20,9 +20,9 @@ const quickStarts = [
     href: '/science-use-cases',
   },
   {
-    title: 'Look past yes/no answers',
+    title: 'Compare the details',
     description:
-      'A broker saying it has “classification” or “crossmatches” is only a start. The useful question is what information you actually get back.',
+      'Many brokers provide classifications, crossmatches, images, streams, or archives. This guide explains the form those products take.',
     href: '/rubin-interface',
   },
   {
@@ -91,26 +91,27 @@ export default function Home(): ReactNode {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>Why details matter</p>
-            <h2>Same word, different meaning</h2>
+            <p className={styles.eyebrow}>Broker products</p>
+            <h2>Similar terms, different products</h2>
           </div>
           <div className={styles.textBlock}>
             <p>
-              Broker pages often use the same words, but the details can be very
-              different from broker to broker.
+              Brokers often describe related services with shared terms. The
+              important details are the data model, access path, and level of
+              added context.
             </p>
             <ul>
               <li>
-                A crossmatch might be a simple nearby catalog match, or it might
-                include richer host-galaxy context.
+                Crossmatch products can range from catalog associations to richer
+                host or sky-context summaries.
               </li>
               <li>
-                A classification might be one label, a list of possible labels
-                with scores, or a tag from a broker filter.
+                Classification products can be labels, probability tables, score
+                fields, tags, or filter outputs.
               </li>
               <li>
-                For unusual objects, seeing the images, original alert details, or
-                model inputs can matter more than a single summary label.
+                Image cutouts, alert history, and model inputs can be especially
+                useful for follow-up and unusual-object work.
               </li>
             </ul>
             <Link

@@ -48,10 +48,15 @@ npm run build
 
 ## Editing workflow
 
+For existing pages, use the **Edit this page** link on the deployed site. It opens the exact Markdown file in GitHub's browser editor. Contributors can make the change, click **Propose changes**, and open a pull request without cloning the repo.
+
+For new broker pages:
+
 1. Copy `templates/broker-template.mdx` into `content/brokers/`.
 2. Fill in frontmatter first. That drives the comparison page and badges.
-3. Add or update sources in the page body. If something is uncertain, write the limitation as a factual caveat.
-4. Run `npm start` or `npm run build` to regenerate the comparison data.
+3. Add the new page to `sidebars.ts`.
+4. Add or update sources in the page body. If something is uncertain, write the limitation as a factual caveat.
+5. Run `npm start` or `npm run build` to regenerate the comparison data if editing locally.
 
 ## GitHub Pages deployment
 

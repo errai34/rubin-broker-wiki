@@ -2,7 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-const organizationName = process.env.GITHUB_OWNER ?? 'your-github-org-or-user';
+const organizationName = process.env.GITHUB_OWNER ?? 'errai34';
 const projectName = process.env.GITHUB_REPO ?? 'rubin-broker-wiki';
 const isUserOrOrgPagesSite = projectName === `${organizationName}.github.io`;
 const repoUrl = `https://github.com/${organizationName}/${projectName}`;
@@ -48,7 +48,7 @@ const config: Config = {
           path: 'content',
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl: `${repoUrl}/tree/main/`,
+          editUrl: `${repoUrl}/edit/main/`,
           showLastUpdateAuthor: false,
           showLastUpdateTime: false,
         },

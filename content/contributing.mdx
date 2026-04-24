@@ -3,14 +3,31 @@ title: Contributing
 slug: /contributing
 ---
 
-This project is meant to be edited by scientists, software engineers, and hackathon participants directly through GitHub.
+This project is meant to be edited by scientists, software engineers, and hackathon participants directly in GitHub.
 
-## How to edit a broker page
+For an existing page, use the **Edit this page** link at the bottom of the page. It opens the exact Markdown file in GitHub's browser editor. Make the change there, choose **Propose changes**, and GitHub will turn it into a pull request.
 
-1. Copy `templates/broker-template.mdx` into `content/brokers/`.
-2. Fill in the frontmatter first. That is what drives the comparison table.
-3. Keep the page compact: Rubin interface, broker logic, access, science fit, caveats, sources.
-4. Add sources for the claims that matter. Do not add process notes.
+## Edit an existing page
+
+1. Open the page on the site.
+2. Click **Edit this page**.
+3. Make the change in GitHub's editor.
+4. Add a short commit message.
+5. Click **Propose changes**.
+6. Open the pull request that GitHub creates.
+
+This is the preferred workflow for corrections, clearer wording, new links, better caveats, and updates to an existing broker page.
+
+## Add a new broker page
+
+Adding a new page is the only time the template matters.
+
+1. In GitHub, open `templates/broker-template.mdx`.
+2. Copy the text into a new file under `content/brokers/`.
+3. Name the file with a short lowercase slug, such as `new-broker.mdx`.
+4. Fill in the frontmatter first. That drives the comparison table.
+5. Keep the page compact: Rubin interface, broker logic, access, science fit, caveats, sources.
+6. Add the new page to `sidebars.ts`.
 
 ## How to add a source
 
@@ -34,8 +51,9 @@ This project is meant to be edited by scientists, software engineers, and hackat
 
 ## Pull requests and direct GitHub edits
 
-- Small fixes can be made with GitHub’s inline Markdown editor.
-- Larger changes should use a pull request.
+- Small fixes should start from **Edit this page**.
+- Larger changes can still be made in a local branch if that is easier.
+- GitHub will make a pull request either way.
 - The included issue template is the fastest way to flag missing or uncertain broker information.
 
 ## Recommended contributor checklist

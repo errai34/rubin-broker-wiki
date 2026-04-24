@@ -1,0 +1,46 @@
+---
+title: Contributing
+slug: /contributing
+---
+
+This project is meant to be edited by scientists, software engineers, and hackathon participants directly through GitHub.
+
+## How to edit a broker page
+
+1. Copy `templates/broker-template.mdx` into `content/brokers/`.
+2. Fill in the frontmatter first. That is what drives the comparison table.
+3. Keep the page compact: Rubin interface, broker logic, access, science fit, caveats, sources.
+4. Add sources for the claims that matter. Do not add process notes.
+
+## How to add a source
+
+- Prefer primary sources: broker docs, official project pages, papers, or public docs.
+- Link the exact source page when possible.
+- If the source only partially supports the claim, write the limitation as a factual caveat.
+
+## How to handle uncertainty
+
+- Keep the wording plain: `Yes`, `Likely`, `Unknown`, or `Limited` are enough for quick scan tables.
+- Put the nuance in the explanation column instead of turning the page into status labels.
+- If a public source does not document an interface, say "not documented publicly."
+- If a source may be stale, note the dated scope directly in the prose.
+
+## Style rules for claims
+
+- Keep pages concise.
+- Prefer tables and short “what this means for you” notes.
+- Never turn hackathon notes into facts without a source.
+- Avoid source comments, placeholders, and process chatter in published pages.
+
+## Pull requests and direct GitHub edits
+
+- Small fixes can be made with GitHub’s inline Markdown editor.
+- Larger changes should use a pull request.
+- The included issue template is the fastest way to flag missing or uncertain broker information.
+
+## Recommended contributor checklist
+
+- Did you update the broker page frontmatter if the comparison table should change?
+- Did you add or update a source?
+- Did you downgrade any uncertain statement instead of overclaiming?
+- Did you keep the page short and scannable?

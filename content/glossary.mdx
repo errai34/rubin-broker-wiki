@@ -1,0 +1,64 @@
+---
+title: Glossary
+slug: /glossary
+---
+
+These are the terms that show up across the broker pages. The goal is not a formal Rubin data dictionary; it is a quick way to read the site without stopping every few lines.
+
+## Alert Stream Basics
+
+| Term | Meaning |
+| --- | --- |
+| alert | A prompt notification that something changed or was detected in an observation. A broker receives many of these every night. |
+| alert packet | The machine-readable bundle sent for one alert. Rubin packets include metadata and image cutouts. |
+| prompt | In Rubin language, "prompt" means produced quickly after an observation rather than in a later data release. Alerts are prompt products. |
+| full-stream broker | A broker that receives the Rubin alert stream directly, rather than only a subset selected by another broker. |
+| downstream broker | A broker that starts from a filtered stream or a science-specific subset. POI and SNAPS are examples in this guide. |
+| packet fidelity | How close the user-facing data is to the original alert packet. High packet fidelity matters when you want to rerun your own feature extraction. |
+| derived product | Any broker-added field or object that was computed from the alert stream, such as a score, tag, crossmatch, or feature table. |
+| object | A broker's accumulated record for a sky source or solar-system object, built from multiple alerts over time. |
+| alert-level | Attached to one alert. Fink's LSST-facing classification design is mostly alert-level. |
+| object-level | Attached to an accumulated object history. ALeRCE light-curve classifications and POI feature histories are object-level. |
+
+## Images And Photometry
+
+| Term | Meaning |
+| --- | --- |
+| FITS | A standard astronomy file format for image and table data. Rubin cutouts are described as FITS postage stamps. |
+| cutout / postage stamp | A small image around the alert position. Rubin packets include science, template, and difference cutouts. |
+| science image | The new observation where the alert was detected. |
+| template image | A reference image built from previous observations of the same sky region. |
+| difference image | The science image minus the template image. It highlights what changed. |
+| light curve | Brightness measurements over time. Brokers often turn many alerts into one light curve per object. |
+| non-detection | A visit where the source was not detected strongly enough. Non-detections can still be useful for timing and classification. |
+| feature | A derived number used for filtering or modeling, such as color, variability amplitude, period, host distance, or a light-curve statistic. |
+
+## Context And Classification
+
+| Term | Meaning |
+| --- | --- |
+| crossmatch | Linking an alert or object to entries in external catalogs, usually by sky position. |
+| host association | A more interpretive crossmatch that tries to connect a transient to a host galaxy or other physical context. |
+| context classifier | A classifier driven mostly by sky context and host/catalog information. Lasair's Sherlock is the main example here. |
+| taxonomy | The set of classes a classifier can return, such as supernova, variable star, AGN, or artifact. |
+| probability vector | A list of probabilities across possible classes. This is more useful than a single hard label when classes overlap. |
+| score | A model output that ranks or measures one hypothesis, such as "likely Type Ia" or "anomaly score." |
+| tag | A label attached by a broker, filter, or user module. Tags are often easier to use operationally than full probability tables. |
+| anomaly | An alert or object that looks unusual under the broker's models, filters, or feature distributions. |
+| provenance | The record of which code, model, configuration, and input data produced a result. AMPEL is especially explicit about this. |
+
+## Broker Plumbing
+
+| Term | Meaning |
+| --- | --- |
+| API | A programmatic interface for querying data or services. |
+| SQL filter | A database-style query used to select alerts or objects. Lasair makes this a central user interface. |
+| Kafka | A streaming system used to move alert messages through high-throughput pipelines. |
+| Pub/Sub | Google Cloud's message-delivery service. Pitt-Google exposes streams through Pub/Sub. |
+| BigQuery | Google Cloud's large-scale SQL database. Pitt-Google uses it for queryable alert and derived-product tables. |
+| Cloud Storage | Object storage for files such as Avro alert archives and cutouts. |
+| Avro | A binary data format commonly used for serialized alert packets. |
+| archive / bulk export | A way to retrieve many alerts or objects at once, rather than querying one candidate at a time. |
+| watchlist | A saved list of objects, sky regions, or filters that a user wants to follow. |
+| channel | A configured stream or workflow for one science goal. AMPEL and Babamul use this idea heavily. |
+| locus | ANTARES' object-like record containing alerts, light curves, catalog matches, tags, and properties. |

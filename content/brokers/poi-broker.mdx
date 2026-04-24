@@ -1,0 +1,103 @@
+---
+title: POI Broker
+slug: /brokers/poi-broker
+summary: Downstream broker focused on variable-star light curves and their evolving properties.
+status_summary: POI is a downstream, variable-star-focused broker with clear portal concepts; current public material frames it as a prototype rather than a mature Rubin service.
+aliases:
+  - Point of Interest Broker
+website: https://poibroker.uantof.cl/help
+github: []
+docs:
+  - label: POI Broker help
+    url: https://poibroker.uantof.cl/help
+  - label: Rubin Science Assembly, POI Broker
+    url: https://rubinobservatory.org/events/rubin-science-assembly-the-points-of-interest-broker
+  - label: Rubin alerts and brokers overview
+    url: https://rubinobs.org/for-scientists/data-products/alerts-and-brokers
+papers: []
+api_reference: []
+access_methods:
+  - Web portal
+  - Downstream subset from ANTARES
+  - Table export
+open_source: open-question
+provides_cutouts: verified-yes
+provides_crossmatch: verified-yes
+provides_classification: verified-yes
+raw_alert_packet_access: likely-no
+bulk_download: open-question
+science_tags:
+  - variable-stars
+confidence: open-question
+last_updated: 2026-04-24
+notes: "POI is variable-star-centric: it starts from a filtered ANTARES stream and emphasizes complete light curves, feature histories, crossmatches, and cutout thumbnails."
+---
+
+## Short version
+
+POI Broker is not a general full-stream broker. It is a downstream broker focused on variable-star candidates, currently operating as a prototype with ZTF/LSST-style alerts and a filtered ANTARES stream.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Downstream broker, not full-stream. |
+| Packet fidelity | Public docs describe a filtered upstream stream and derived portal products, not raw packet redistribution. |
+| Cutouts | Yes. The help page describes science, reference, and difference cutouts and portal thumbnails. |
+| Value added | Complete light curves, feature calculation, feature histories, survey crossmatches, feature-based classifications, observation-planning tools, watchlists, favorites, and data export. |
+| Serving shape | Web portal and table export over selected variable-star candidates. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Feature-based variable-star classification, with a classification panel in the portal. |
+| Inputs | Filtered ANTARES stream, complete light curves, upstream ANTARES features, crossmatches, periodicity, amplitude variation, morphology, and evolving feature histories. |
+| Model family | Public docs describe a machine-learning classifier over light-curve features, but do not name the algorithm family. |
+| Output | Portal classifications, feature histories, light curves, crossmatches, thumbnails, and downloadable alert/feature/light-curve data. |
+| State | Object/history-level; the service tracks changing features over time. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| upstream stream | POI is described as consuming a filtered ANTARES stream rather than the full Rubin stream directly. The current help page names the upstream ANTARES stream as `high_amplitude_variable_star_candidate_staging`. |
+| science target | The workflow is built around variable-star candidates and their changing properties. |
+| object page | The useful unit is the object page: light curve, features, crossmatches, classification panel, and thumbnails. |
+| feature history | POI tracks feature changes over time, which is more important here than a one-time class label. |
+| class set | The current help page lists `cvnova`, `e`, `lpv`, `puls`, `periodic_other`, `quas`, `sn`, and `yso`. |
+| cutouts | The help page describes science, reference, and difference cutouts shown as thumbnails for inspection. |
+| export | The help page describes downloading light-curve data, features, and individual alerts with classification information. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Yes | Portal and help page are public. |
+| API | Unknown | No public API is documented in this guide. |
+| stream | Yes | POI consumes a filtered ANTARES topic. |
+| Python client | Unknown | No dedicated client is documented here. |
+| export | Yes | Light curves, features, and individual alerts can be downloaded from the portal. |
+| archive / bulk export | Unknown | No population-scale bulk workflow is documented. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Limited | POI is specialized for variable stars. |
+| lensed SNe | Limited | POI is specialized for variable stars. |
+| anomalous transients | Limited | The feature-history model can reveal unusual behavior, but only in the variable-star subset. |
+| variable stars | Yes | This is the broker's explicit science target. |
+| solar system | Limited | Solar-system support is not the stated goal. |
+
+## Watch out for
+
+- Treat POI as a specialized downstream science portal, not a raw Rubin alert access point.
+- Public docs describe a prototype; interface stability and Rubin operations scope may change.
+- The public class labels are documented, but the model algorithm and score calibration are not.
+
+## Sources
+
+- POI Broker help page: [https://poibroker.uantof.cl/help](https://poibroker.uantof.cl/help)
+- Rubin Science Assembly, The Points of Interest Broker: [https://rubinobservatory.org/events/rubin-science-assembly-the-points-of-interest-broker](https://rubinobservatory.org/events/rubin-science-assembly-the-points-of-interest-broker)
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)

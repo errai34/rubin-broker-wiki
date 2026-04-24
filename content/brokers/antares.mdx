@@ -1,0 +1,112 @@
+---
+title: ANTARES
+slug: /brokers/antares
+summary: Real-time broker that adds contextual value from multiwavelength catalogs and event history.
+status_summary: ANTARES is a full-stream broker with a clear locus, filter, and context model; public docs are stronger on filters and tags than on one fixed taxonomy.
+aliases:
+  - Arizona-NOIRLab Temporal Analysis and Response to Events System
+website: https://antares.noirlab.edu/
+github:
+  - label: ANTARES broker GitLab repo
+    url: https://gitlab.com/nsf-noirlab/csdc/antares/antares
+docs:
+  - label: ANTARES website
+    url: https://antares.noirlab.edu/
+  - label: Rubin alerts and brokers overview
+    url: https://rubinobs.org/for-scientists/data-products/alerts-and-brokers
+papers: []
+api_reference: []
+access_methods:
+  - Web portal
+  - API
+  - Python client
+  - Filter substreams
+open_source: verified-yes
+provides_cutouts: open-question
+provides_crossmatch: verified-yes
+provides_classification: open-question
+raw_alert_packet_access: open-question
+bulk_download: open-question
+science_tags:
+  - lensed-agn
+  - anomalous-transients
+  - variable-stars
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "ANTARES is locus- and filter-centric: alerts become contextual object records with tags, properties, catalog matches, and user-defined substreams."
+---
+
+## Short version
+
+ANTARES is built around contextualized alert objects called loci. Its scientific strength is the combination of event history, catalog context, tags, properties, and programmable filters that can generate downstream substreams.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Rubin lists ANTARES as a full-stream broker. |
+| Packet fidelity | Public docs emphasize enriched loci and stream clients rather than raw packet redistribution. |
+| Cutouts | User-facing cutout access is not documented publicly. |
+| Value added | Multiwavelength catalog context, event history, tags, properties, filters, and substreams. |
+| Serving shape | Web portal, API/client model, Python client, streaming client, filter devkit, public source repo, and user-defined filters. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Programmable filters over loci, not one broker-wide public classifier. |
+| Inputs | Locus history, light curves, catalog objects, tags, properties, watch-list state, and user filter logic. |
+| Model family | Filter-dependent. Public devkit examples include time-series and ML-aware logic. |
+| Output | Tags, properties, and filtered substreams attached to loci. |
+| State | Object/locus-level; outputs can evolve as more alerts accumulate. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| data model | ANTARES organizes alert history into a `locus`, which carries alerts, light curves, catalog objects, tags, and properties. |
+| filters | Filters are Python logic that can read locus information, write tags or properties, and create follow-up substreams. |
+| client package | `antares-client` is published as a Python library and command-line tool. Installing the optional subscriptions extra enables the streaming client. |
+| devkit package | `antares-devkit` is published for writing and debugging ANTARES filters locally or in a notebook environment. |
+| source repo | ANTARES publishes the broker source on GitLab rather than GitHub. The public repo is BSD-licensed and has release, tag, changelog, README, and GitLab Pages links. |
+| context layer | Catalog matches and past event history live with the locus, so selection logic can use more than the current alert. |
+| output style | The broker output is often operational metadata: tags, properties, and substream membership. |
+| model ownership | Different filters can be maintained by different teams, so the filter name and version matter when interpreting results. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Yes | ANTARES has a public portal. |
+| API / client | Yes | Public docs and PyPI packages describe `antares-client` for API and command-line use. |
+| filter development | Yes | The devkit documents Python filters and reference filters. |
+| stream/substreams | Yes | `antares-client[subscriptions]` supports streaming-client workflows with credentials. |
+| archive / bulk export | Unknown | No public bulk-export workflow is documented. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Likely | Context, history, and custom filters match host/context-heavy searches. |
+| lensed SNe | Likely | Real-time substreams can support candidate triage. |
+| anomalous transients | Likely | Filter-defined tags and properties support flexible anomaly logic. |
+| variable stars | Likely | Locus history and light curves are useful, though variable-star-specific products are not the focus here. |
+| solar system | Unknown | No solar-system workflow is documented publicly. |
+
+## Watch out for
+
+- ANTARES is best evaluated by its filter ecosystem and locus model, not by looking for one class-probability table.
+- Reproducibility depends on which filters produced tags or properties and how those filters are versioned.
+- Raw packet and cutout exposure are not the primary public story.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- ANTARES website: [https://antares.noirlab.edu/](https://antares.noirlab.edu/)
+- ANTARES client docs: [https://nsf-noirlab.gitlab.io/csdc/antares/client/api.html](https://nsf-noirlab.gitlab.io/csdc/antares/client/api.html)
+- ANTARES client installation docs: [https://nsf-noirlab.gitlab.io/csdc/antares/client/installation.html](https://nsf-noirlab.gitlab.io/csdc/antares/client/installation.html)
+- ANTARES devkit: [https://nsf-noirlab.gitlab.io/csdc/antares/devkit/](https://nsf-noirlab.gitlab.io/csdc/antares/devkit/)
+- ANTARES example filter reference: [https://nsf-noirlab.gitlab.io/csdc/antares/devkit/reference/filters/recent_reddening/](https://nsf-noirlab.gitlab.io/csdc/antares/devkit/reference/filters/recent_reddening/)
+- ANTARES broker source repo: [https://gitlab.com/nsf-noirlab/csdc/antares/antares](https://gitlab.com/nsf-noirlab/csdc/antares/antares)
+- antares-client on PyPI: [https://pypi.org/project/antares-client/](https://pypi.org/project/antares-client/)
+- antares-devkit on PyPI: [https://pypi.org/project/antares-devkit/](https://pypi.org/project/antares-devkit/)

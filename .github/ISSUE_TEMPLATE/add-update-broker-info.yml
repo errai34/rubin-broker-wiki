@@ -1,0 +1,58 @@
+name: Add or update broker info
+description: Flag missing, outdated, or uncertain broker information
+title: "[broker] "
+labels:
+  - documentation
+  - broker-info
+body:
+  - type: input
+    id: broker_name
+    attributes:
+      label: Broker name
+      description: Which broker page or comparison row needs attention?
+      placeholder: Fink
+    validations:
+      required: true
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: What kind of update is this?
+      options:
+        - Add a new source
+        - Correct an existing claim
+        - Mark something as uncertain
+        - Add a missing broker field
+        - Review an outdated page
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or section to update
+      description: Quote or describe the exact statement that needs work.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste the source URL or explain what evidence exists.
+      placeholder: https://example.org/docs/page
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Recommended confidence label
+      options:
+        - Verified
+        - Likely but needs confirmation
+        - Open question
+        - Outdated / needs review
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything a contributor should watch for when applying this update?

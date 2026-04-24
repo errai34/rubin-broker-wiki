@@ -1,0 +1,109 @@
+---
+title: Pitt-Google
+slug: /brokers/pitt-google
+summary: Cloud-based broker and data-distribution service built around scalable public access to LSST alert data.
+status_summary: Pitt-Google is the clearest broker in this guide for packet fidelity, cutouts, Avro archives, and cloud-native machine access; some classifier examples are simulation-focused.
+aliases:
+  - Pitt Google Broker
+website: https://pitt-broker.readthedocs.io/en/latest/
+github:
+  - label: pittgoogle-client
+    url: https://github.com/mwvgroup/pittgoogle-client
+docs:
+  - label: Pitt-Google docs
+    url: https://pitt-broker.readthedocs.io/en/latest/
+  - label: Pitt-Google client docs
+    url: https://mwvgroup.github.io/pittgoogle-client/
+papers: []
+api_reference:
+  - label: pittgoogle-client docs
+    url: https://mwvgroup.github.io/pittgoogle-client/
+access_methods:
+  - Python client
+  - Cloud storage
+  - Notebook demos
+open_source: likely-yes
+provides_cutouts: verified-yes
+provides_crossmatch: open-question
+provides_classification: likely-yes
+raw_alert_packet_access: verified-yes
+bulk_download: verified-yes
+science_tags:
+  - lensed-agn
+  - lensed-sne
+  - anomalous-transients
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "Pitt-Google is distribution-centric: it preserves original alert bytes and cutouts while exposing cloud archives, Pub/Sub topics, BigQuery tables, and derived products."
+---
+
+## Short version
+
+Pitt-Google is the most packet-fidelity-oriented broker in this guide. Its public docs describe a cloud pipeline that stores original alert bytes and cutouts, republishes messages through Google services, and exposes archives and derived products to users.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Rubin lists Pitt-Google as a full-stream broker. |
+| Packet fidelity | Public docs describe original alert bytes, Avro archives, and cutouts. |
+| Cutouts | Yes. Cutouts are described in the archive payload. |
+| Value added | Derived tables, value-added jobs, classifier streams, and cloud-queryable metadata. |
+| Serving shape | Pub/Sub topics, BigQuery tables, Cloud Storage archives, notebooks, and the `pittgoogle-client` Python package. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Separate value-added streams and tables, not one broker-wide label. |
+| Inputs | Raw alert bytes, metadata, cutouts, and derived features in cloud jobs. |
+| Model family | Public listings include UPSILoN multi-class variability products and SuperNNova Type Ia-style products, especially in simulator and ZTF contexts. |
+| Output | Product-specific Pub/Sub topics and BigQuery tables; UPSILoN includes predicted label, probability, and reliability flag. |
+| State | Product-specific; more distribution/archive oriented than object-catalog oriented. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| cloud pipeline | Public docs describe consuming Kafka alert streams, publishing to Google Pub/Sub, storing files in Cloud Storage, and writing metadata to BigQuery. |
+| packet archive | Original alert bytes and cutouts are the key product for users who want packet-level work. |
+| derived products | Value-added processing can create separate streams or tables for filters, fitters, and classifiers. |
+| client repo | The public `pittgoogle-client` repo is a Python client package with docs, tests, changelog, and release history. |
+| query layer | BigQuery is the natural interface for large table-style queries; Cloud Storage is the natural interface for files and archives. |
+| analysis style | Pitt-Google is strongest when users want machine-readable archives and cloud-native workflows rather than a portal-first experience. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Unknown | No general portal is pinned in this guide. |
+| Python client | Yes | `pittgoogle-client` is public and documented. |
+| cloud archive | Yes | Cloud Storage and Avro archive workflows are documented. |
+| SQL / BigQuery | Likely | Public docs describe BigQuery tables and listings. |
+| stream | Yes | Pub/Sub delivery is part of the architecture. |
+| bulk export | Yes | Archive download workflows are public. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Likely | Raw packet/archive access supports custom lens-feature pipelines. |
+| lensed SNe | Yes | Cutouts, packet fidelity, and cloud machine access are valuable for rapid triage. |
+| anomalous transients | Yes | Low-assumption packet access is useful when broker scores are not enough. |
+| variable stars | Unknown | Some classifier products are relevant, but no variable-star workflow is highlighted here. |
+| solar system | Likely | Packet/archive access can support custom moving-object workflows, though SNAPS is the domain broker. |
+
+## Watch out for
+
+- Some public LSST classifier examples are simulation-era; do not assume every listed derived product is an operational Rubin stream.
+- Pitt-Google is strongest for access and distribution. If you want a rich contextual classifier, compare against ALeRCE, Fink, or Lasair.
+- Public auth and quota details should be checked before planning high-volume workflows.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- Pitt-Google broker overview: [https://pitt-broker.readthedocs.io/en/stable/broker/broker-overview.html](https://pitt-broker.readthedocs.io/en/stable/broker/broker-overview.html)
+- Pitt-Google docs: [https://pitt-broker.readthedocs.io/en/latest/](https://pitt-broker.readthedocs.io/en/latest/)
+- Pitt-Google client docs: [https://mwvgroup.github.io/pittgoogle-client/](https://mwvgroup.github.io/pittgoogle-client/)
+- Pitt-Google client repo: [https://github.com/mwvgroup/pittgoogle-client](https://github.com/mwvgroup/pittgoogle-client)
+- Pitt-Google data listings: [https://mwvgroup.github.io/pittgoogle-client/listings.html](https://mwvgroup.github.io/pittgoogle-client/listings.html)

@@ -1,0 +1,124 @@
+---
+title: Fink
+slug: /brokers/fink
+summary: Community-driven broker with catalogue and stream crossmatches, feature engineering, and machine-learning enrichment.
+status_summary: Fink is a full-stream broker with strong public docs for enrichment, streaming, APIs, and bulk transfer; Rubin full-packet details remain slightly cautious in this guide.
+aliases:
+  - Fink broker
+website: https://fink-broker.org/
+github:
+  - label: astrolabsoftware/fink-broker
+    url: https://github.com/astrolabsoftware/fink-broker
+  - label: astrolabsoftware/fink-science
+    url: https://github.com/astrolabsoftware/fink-science
+  - label: astrolabsoftware/fink-client
+    url: https://github.com/astrolabsoftware/fink-client
+docs:
+  - label: Fink homepage
+    url: https://fink-broker.org/
+  - label: Fink documentation
+    url: https://fink-broker.readthedocs.io/en/latest/
+papers:
+  - label: Fink paper (arXiv:2404.08798)
+    url: https://arxiv.org/abs/2404.08798
+api_reference:
+  - label: Fink data-transfer docs
+    url: https://fink-broker.readthedocs.io/en/latest/services/data_transfer/
+access_methods:
+  - Web portal
+  - API
+  - Kafka stream
+  - Python client
+open_source: verified-yes
+provides_cutouts: likely-yes
+provides_crossmatch: verified-yes
+provides_classification: verified-yes
+raw_alert_packet_access: likely-yes
+bulk_download: verified-yes
+science_tags:
+  - lensed-agn
+  - lensed-sne
+  - anomalous-transients
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "Fink is alert-centric: it adds catalog matches, tags, engineered fields, and science-module scores while leaving final object interpretation to the user."
+---
+
+## Short version
+
+Fink is one of the better documented full-stream brokers in this guide. It is built around streaming ingestion, broker-side enrichment, redistribution, portal/API access, and archived transfer. Its classifier story is deliberately multi-output: users get tags and score fields rather than one final object class.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Rubin lists Fink as a full-stream broker. |
+| Packet fidelity | Public docs describe full-packet-style transfer and access to original information; this guide treats Rubin operational packet content as likely rather than fully settled. |
+| Cutouts | Likely through full-packet access, but users should check the exact Rubin packet product exposed by the selected service. |
+| Value added | Catalog crossmatches, alert tags, science-module outputs, engineered fields, and archived enriched alerts. |
+| Serving shape | Web portal, REST/API services, Kafka streams, and bulk transfer workflows. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Alert-level synthesis from original alert fields, catalog matches, user filters, and science modules. |
+| Inputs | Original alert information, SIMBAD/TNS/Gaia/VSX/4LAC and other crossmatches, light-curve history, and science-module features. |
+| Model family | Public ZTF-era modules include Random Forest supernova and kilonova classifiers, SuperNNova, Transformer probability vectors, anomaly detection, and catalog-tag logic. |
+| Output | Multiple tags and score fields attached to enriched alerts, not one final broker-wide object class. |
+| State | Primarily alert-level in the LSST-facing design; object classification is left to users who aggregate over time. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| stream engine | Public docs describe Apache Spark Structured Streaming over Kafka. |
+| pipeline modules | Fink splits work into `stream2raw`, `raw2science`, `distribution`, and `archive` stages. The GitHub repo also shows operational folders such as `online`, `scheduler`, `rubin_parquet_schema`, `grafana`, `deploy`, and `conf`. |
+| enrichment step | The `raw2science` layer is where catalog matches, quality flags, science modules, and derived fields are added. |
+| science modules | The `fink-science` repo is where added-value science modules live; its README points to both ZTF and LSST science-module docs. |
+| filters | The `fink-filters` repo holds filters used to flag parts of the full stream for distribution to users. |
+| client | The `fink-client` repo wraps Apache Kafka tooling for Livestream, Data Transfer, and Xmatch workflows. |
+| serving layer | Enriched alerts go to Kafka streams, portal/API search, and archive transfer workflows. The Fink README also names Apache HBase as the long-term database layer. |
+| object views | Portal-side object views are aggregated from alert-level records, so users should distinguish alert tags from object conclusions. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Yes | Public science portal. |
+| API | Yes | Public API and search services are documented. |
+| Kafka stream | Yes | Stream access is part of the public service model. |
+| Python client | Yes | `fink-client` is a public Python package for programmatic alert handling around Kafka, data transfer, and crossmatch workflows. |
+| archive / bulk export | Yes | Data-transfer docs describe bulk workflows. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Likely | Catalog context, alert scores, and bulk access help custom lens searches. |
+| lensed SNe | Likely | Stream access, score fields, and probable packet/cutout access support fast triage. |
+| anomalous transients | Yes | Multiple science modules and archive workflows are useful for population scans. |
+| variable stars | Likely | Crossmatches and tag fields from variable-star catalogs can support triage. |
+| solar system | Unknown | No dedicated solar-system workflow is documented in this guide. |
+
+## Watch out for
+
+- Fink classifications are evidence fields, not a single object truth table.
+- Some module documentation is inherited from ZTF or simulation-era work; check which modules are active for operational Rubin alerts.
+- If exact packet or cutout content is critical, test the selected Fink transfer path against a Rubin-era packet example.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- Fink homepage: [https://fink-broker.org/](https://fink-broker.org/)
+- Fink data-transfer docs: [https://fink-broker.readthedocs.io/en/latest/services/data_transfer/](https://fink-broker.readthedocs.io/en/latest/services/data_transfer/)
+- Fink infrastructure docs: [https://doc.ztf.fink-broker.org/en/latest/broker/infrastructure/](https://doc.ztf.fink-broker.org/en/latest/broker/infrastructure/)
+- Fink portal docs: [https://doc.ztf.fink-broker.org/en/latest/services/search/getting_started/](https://doc.ztf.fink-broker.org/en/latest/services/search/getting_started/)
+- Fink alert classification docs: [https://doc.lsst.fink-broker.org/science/classification/](https://doc.lsst.fink-broker.org/science/classification/)
+- Fink ZTF-to-LSST notes: [https://doc.lsst.fink-broker.org/data/ztf_to_lsst/](https://doc.lsst.fink-broker.org/data/ztf_to_lsst/)
+- Fink science modules: [https://doc.ztf.fink-broker.org/en/latest/broker/science_modules/](https://doc.ztf.fink-broker.org/en/latest/broker/science_modules/)
+- Fink paper: [https://arxiv.org/abs/2404.08798](https://arxiv.org/abs/2404.08798)
+- Fink broker repo: [https://github.com/astrolabsoftware/fink-broker](https://github.com/astrolabsoftware/fink-broker)
+- Fink science repo: [https://github.com/astrolabsoftware/fink-science](https://github.com/astrolabsoftware/fink-science)
+- Fink filters repo: [https://github.com/astrolabsoftware/fink-filters](https://github.com/astrolabsoftware/fink-filters)
+- Fink client repo: [https://github.com/astrolabsoftware/fink-client](https://github.com/astrolabsoftware/fink-client)

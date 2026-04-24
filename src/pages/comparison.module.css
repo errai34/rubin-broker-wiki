@@ -1,0 +1,57 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0 3rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1rem;
+  padding: 1.6rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 1.2rem;
+  background: var(--wiki-surface);
+  box-shadow: 0 18px 44px rgba(12, 34, 44, 0.08);
+}
+
+.hero h1 {
+  margin: 0;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--wiki-accent-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 0;
+  max-width: 58rem;
+  color: var(--wiki-muted);
+}
+
+.note {
+  margin: 0;
+  max-width: 58rem;
+}
+
+.legend {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.legend span {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

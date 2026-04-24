@@ -1,0 +1,101 @@
+.intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 54rem;
+  padding: 2rem 0 1rem;
+}
+
+.intro h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.7rem);
+  line-height: 1;
+}
+
+.kicker,
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--wiki-accent-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--wiki-muted);
+}
+
+.supporting {
+  margin: 0;
+  color: var(--wiki-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 3rem;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+}
+
+.simpleGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.simpleCard,
+.textBlock,
+.scope {
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.9rem;
+  background: var(--wiki-surface);
+}
+
+.simpleCard {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem 1.05rem;
+}
+
+.simpleCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.simpleCard p,
+.textBlock p,
+.scope p {
+  margin: 0;
+  color: var(--wiki-muted);
+}
+
+.textBlock,
+.scope {
+  padding: 1rem 1.15rem;
+}
+
+.textBlock ul {
+  margin: 0.9rem 0;
+  padding-left: 1.1rem;
+}
+
+.inlineLink {
+  font-weight: 700;
+}
+
+@media (max-width: 996px) {
+  .intro {
+    padding-top: 1.5rem;
+  }
+}

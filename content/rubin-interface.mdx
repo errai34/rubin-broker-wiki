@@ -1,0 +1,77 @@
+---
+title: Rubin Alert-Stream Interface
+slug: /rubin-interface
+---
+
+Rubin alert brokers sit between the observatory alert stream and the scientist's workflow. They do not all expose the same layer of the stream. This page gives the basic map: what comes from Rubin, what brokers add, and why two brokers with the same checkbox can still feel very different to use.
+
+For definitions of terms like packet, cutout, crossmatch, tag, locus, Kafka, Pub/Sub, and Avro, see the [glossary](/glossary).
+
+## Rubin baseline
+
+Rubin alert packets are prompt products. Public Rubin documentation describes alert packets as containing alert metadata plus three FITS postage-stamp cutouts: science, template, and difference. Rubin also describes the broker ecosystem as the main public discovery and redistribution layer for alerts.
+
+The main tradeoff is packet fidelity versus broker-added value:
+
+| Layer | What it gives the user | Scientific consequence |
+| --- | --- | --- |
+| Original packet content | Alert metadata and cutouts as transmitted. | Best for exact reproducibility, custom feature extraction, and teams that do not want broker assumptions. |
+| Broker-enriched alert | Packet-derived fields plus crossmatches, classifications, scores, filters, or tags. | Best for triage, candidate discovery, and fast follow-up decisions. |
+| Object/history view | Aggregated alerts, light curves, prior detections, context, and evolving model outputs. | Best when the science depends on time evolution rather than a single alert. |
+| Domain downstream product | A science-specific subset, such as solar-system or variable-star candidates. | Best when the broker has already narrowed the stream to a specialized use case. |
+
+## Broker styles
+
+| Broker | Stream role | Main way to use it | What it adds |
+| --- | --- | --- | --- |
+| [ALeRCE](/brokers/alerce) | Full-stream broker. | Dynamic catalog, portal, APIs, database-oriented access. | Crossmatched light curves, two-stage classification, feature tables, probabilities. |
+| [AMPEL](/brokers/ampel) | Full-stream broker and configurable processing framework. | Python packages and channel-defined pipelines. | Provenance-aware T0/T1/T2/T3 processing, channel-specific science records. |
+| [ANTARES](/brokers/antares) | Full-stream broker. | Portal, API, and programmable filters over loci. | Multiwavelength context, event history, tags, properties, user-defined substreams. |
+| [Babamul](/brokers/babamul) | Full-stream broker. | Science-ready channels and local tooling. | Stream reduction, contextual enrichment, local inference-oriented workflows. |
+| [Fink](/brokers/fink) | Full-stream broker. | Portal, REST/API access, Kafka streams, archive transfer. | Alert-level tags, catalog matches, science-module scores, engineered fields. |
+| [Lasair](/brokers/lasair) | Full-stream broker. | Web UI, API/client, SQL filters, and active Kafka streams. | Sherlock sky-context classes, host/catalog context, light-curve features, annotations, selected full-alert records without cutout images. |
+| [Pitt-Google](/brokers/pitt-google) | Full-stream broker and data-distribution layer. | Pub/Sub, BigQuery, Cloud Storage, Python client. | Original alert bytes, Avro archives, cutouts, derived tables, selected value-added streams. |
+| [SNAPS](/brokers/snaps) | Downstream solar-system broker. | Domain portal and planned API. | Solar-system derived properties, color/light-curve measures, outlier discovery. |
+| [POI Broker](/brokers/poi-broker) | Downstream variable-star broker from ANTARES subsets. | Portal over variable-star candidates. | Complete light curves, feature histories, crossmatches, cutout thumbnails. |
+
+## Classification is not one thing
+
+| Pattern | Brokers using it | What users actually get |
+| --- | --- | --- |
+| Fixed broker-side model stack | ALeRCE. | Named model families, class taxonomies, and probabilities. |
+| Alert-level score and tag layer | Fink, partly Pitt-Google. | Several tags or score fields attached to alerts or derived streams rather than one final object class. |
+| Context classifier | Lasair. | Interpretable sky-context classes from host/catalog information, plus user filters that can become active streams. |
+| Programmable filter logic | ANTARES, AMPEL, Babamul. | Team- or channel-defined logic that can write tags, properties, or science records. |
+| Domain-derived properties | SNAPS, POI Broker. | Solar-system or variable-star features, histories, and outlier/classification panels. |
+
+The useful question is not "does it classify?" Ask what comes back: a calibrated probability vector, a hard class, a context tag, a score field, a filter-defined property, or only a portal summary.
+
+## Crossmatch is also not one thing
+
+| Broker | Crossmatch/context character |
+| --- | --- |
+| ALeRCE | Crossmatched object/light-curve records, with alert-supplied context and added external matches. |
+| ANTARES | Locus-level multiwavelength context and catalog objects. |
+| Babamul | Channel context from real-time surveys, with public field-level detail still sparse. |
+| Fink | Explicit catalog fields from SIMBAD, TNS, Gaia, VSX, 4LAC, and other services in enriched alerts. |
+| Lasair | Sherlock host and sky-context association, designed to support SQL filtering, API queries, and active streams. |
+| Pitt-Google | Stronger on packet/archive fidelity than on a rich public crossmatch layer. |
+| SNAPS | Domain-specific solar-system derived properties rather than general transient crossmatching. |
+| POI Broker | Variable-star portal context and survey crossmatches from a downstream stream. |
+| AMPEL | Configured catalog-match units; public output depends on the channel being run. |
+
+## Packet and cutout access
+
+| Question | Short answer |
+| --- | --- |
+| Are cutouts in Rubin alert packets? | Yes. Rubin prompt-products documentation describes science, template, and difference postage stamps in alert packets. |
+| Should users assume every broker exposes cutouts? | No. Some brokers use cutouts internally, some expose them, and some public docs do not specify user-facing cutout access. Lasair is a useful caution: object/API views can expose cutout links, while its full-alert Kafka records exclude cutout images. |
+| Which broker is clearest on raw packet access here? | Pitt-Google is the clearest in this guide because its public docs describe original alert bytes, Avro archives, and cutouts. Fink also documents full-packet-style data transfer, while Lasair documents selected full-alert Kafka records without cutout images. |
+| When should users prefer broker access? | When they want fast filtering, crossmatches, tags, classifications, or domain-specific candidate streams. |
+| When should users prefer packet-level access? | When exact payload fidelity, custom image/feature extraction, or independent model building matters more than broker-added context. |
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- Rubin Prompt Products, alerts: [https://prompt-products.lsst.io/products/alerts/index.html](https://prompt-products.lsst.io/products/alerts/index.html)
+- Rubin Prompt Products, access: [https://prompt-products.lsst.io/access/index.html](https://prompt-products.lsst.io/access/index.html)

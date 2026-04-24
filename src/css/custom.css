@@ -1,0 +1,155 @@
+:root {
+  --ifm-color-primary: #14566c;
+  --ifm-color-primary-dark: #10475a;
+  --ifm-color-primary-darker: #0d4050;
+  --ifm-color-primary-darkest: #0a3341;
+  --ifm-color-primary-light: #1b6984;
+  --ifm-color-primary-lighter: #227999;
+  --ifm-color-primary-lightest: #2d95bb;
+  --ifm-background-color: #f4f1e8;
+  --ifm-background-surface-color: #fffdfa;
+  --ifm-font-color-base: #182b32;
+  --ifm-heading-color: #132028;
+  --ifm-font-family-base:
+    "Source Sans 3", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --ifm-heading-font-family:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --ifm-code-font-size: 92%;
+  --ifm-navbar-background-color: rgba(255, 253, 250, 0.9);
+  --ifm-footer-background-color: #ece7dd;
+  --ifm-menu-color-active: #14566c;
+  --wiki-surface: rgba(255, 253, 250, 0.94);
+  --wiki-surface-alt: rgba(20, 86, 108, 0.05);
+  --wiki-border: rgba(17, 43, 52, 0.1);
+  --wiki-border-strong: rgba(17, 43, 52, 0.18);
+  --wiki-ink: #182b32;
+  --wiki-muted: #52636c;
+  --wiki-accent-strong: #0f5565;
+  --wiki-success: #0b7a55;
+  --wiki-warning: #b35811;
+  --wiki-danger: #a53c37;
+  --wiki-muted-badge: #6d7781;
+  --docusaurus-highlighted-code-line-bg: rgba(20, 86, 108, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-background-color: #142029;
+  --ifm-background-surface-color: #182731;
+  --ifm-navbar-background-color: rgba(20, 32, 41, 0.92);
+  --ifm-footer-background-color: #101920;
+  --ifm-font-color-base: #edf4f6;
+  --ifm-heading-color: #f6fbfc;
+  --wiki-surface: rgba(24, 39, 49, 0.92);
+  --wiki-surface-alt: rgba(103, 194, 205, 0.08);
+  --wiki-border: rgba(237, 244, 246, 0.08);
+  --wiki-border-strong: rgba(237, 244, 246, 0.16);
+  --wiki-ink: #edf4f6;
+  --wiki-muted: #bfd0d7;
+  --wiki-accent-strong: #7bd2dc;
+  --wiki-success: #7ce0af;
+  --wiki-warning: #ffbf70;
+  --wiki-danger: #ff9d94;
+  --wiki-muted-badge: #c4d0d6;
+  --docusaurus-highlighted-code-line-bg: rgba(123, 210, 220, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(20, 86, 108, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(244, 241, 232, 0.95), rgba(244, 241, 232, 1));
+}
+
+[data-theme='dark'] body {
+  background:
+    radial-gradient(circle at top left, rgba(123, 210, 220, 0.08), transparent 20%),
+    linear-gradient(180deg, rgba(20, 32, 41, 0.98), rgba(20, 32, 41, 1));
+}
+
+.navbar {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.footer {
+  border-top: 1px solid var(--wiki-border);
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  letter-spacing: -0.02em;
+}
+
+.theme-doc-markdown > h1:first-child {
+  margin-bottom: 0.75rem;
+}
+
+.theme-doc-markdown .admonition {
+  border: 1px solid var(--wiki-border);
+  box-shadow: none;
+}
+
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 1.9rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.statusBadge--verified {
+  background: rgba(11, 122, 85, 0.12);
+  color: var(--wiki-success);
+}
+
+.statusBadge--likely {
+  background: rgba(179, 88, 17, 0.14);
+  color: var(--wiki-warning);
+}
+
+.statusBadge--question {
+  background: rgba(179, 88, 17, 0.1);
+  color: var(--wiki-warning);
+}
+
+.statusBadge--review {
+  background: rgba(165, 60, 55, 0.14);
+  color: var(--wiki-danger);
+}
+
+.statusBadge--negative {
+  background: rgba(165, 60, 55, 0.12);
+  color: var(--wiki-danger);
+}
+
+.statusBadge--muted {
+  background: rgba(82, 99, 108, 0.12);
+  color: var(--wiki-muted-badge);
+}
+
+.button.button--secondary {
+  border-color: var(--wiki-border-strong);
+}
+
+@media (max-width: 996px) {
+  .table-of-contents {
+    display: none;
+  }
+}

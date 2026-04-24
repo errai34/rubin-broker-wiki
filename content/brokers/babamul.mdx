@@ -1,0 +1,103 @@
+---
+title: Babamul
+slug: /brokers/babamul
+summary: Lightweight, open-source broker that restructures the alert stream into smaller science-ready channels.
+status_summary: Babamul is a full-stream broker focused on channelized, science-ready subsets and local inference; public field-level schemas are still sparse.
+aliases:
+  - Babamul Broker
+website: https://babamul.caltech.edu/
+github:
+  - label: babamul/babamul
+    url: https://github.com/babamul/babamul
+docs:
+  - label: Babamul documentation
+    url: https://docs.babamul.dev/
+  - label: Rubin alerts and brokers overview
+    url: https://rubinobs.org/for-scientists/data-products/alerts-and-brokers
+papers: []
+api_reference: []
+access_methods:
+  - Focused channels
+  - Streaming subsets
+  - Python tooling
+open_source: verified-yes
+provides_cutouts: open-question
+provides_crossmatch: likely-yes
+provides_classification: likely-yes
+raw_alert_packet_access: likely-no
+bulk_download: open-question
+science_tags:
+  - lensed-sne
+  - anomalous-transients
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "Babamul is channel-centric: it aims to reduce the Rubin firehose into smaller science-ready streams that local tools and inference workflows can consume."
+---
+
+## Short version
+
+Babamul is designed to make the full Rubin alert stream usable by turning it into smaller, focused channels. Its public language emphasizes lightweight deployment, local analysis, example pipelines, and hardware-accelerated inference rather than one central broker catalog.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Rubin lists Babamul as a full-stream broker. |
+| Packet fidelity | The public model emphasizes transformed science-ready channels rather than raw packet delivery. |
+| Cutouts | User-facing cutout access is not documented publicly. |
+| Value added | Channelization, contextual enrichment from real-time surveys, reusable pipelines, and local inference workflows. |
+| Serving shape | Focused channels, code/repository workflows, and local science-platform style tooling. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Channel and local-inference oriented; no single public taxonomy is documented here. |
+| Inputs | Survey context, selected alerts, local tooling, and inference pipelines. |
+| Model family | Public docs mention local hardware-accelerated inferencing, but do not pin a benchmarkable model family or class ontology. |
+| Output | Science-ready channel membership and annotations rather than one universal probability table. |
+| State | Likely channel-specific; public sources do not clearly separate alert-level from object-level products. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| pipeline goal | Babamul is designed to shrink the full Rubin alert stream into smaller streams that are practical for science teams to consume. |
+| channel model | The main abstraction is a science-ready channel rather than a single catalog or one global classifier table. |
+| local inference | Public material describes local hardware-accelerated inference, which suggests teams can run model logic close to their selected stream. |
+| repo shape | The public GitHub repo is compact and Python-based, with `mul.py`, `config.defaults.yaml`, docs, requirements, and workflow files rather than a large service split across many packages. |
+| context | The docs describe enrichment with real-time survey context, but the public field-level schema is concise. |
+| integration style | The project is a better fit for teams comfortable with code and local workflows than for users looking for a polished one-click portal. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Likely | Public material mentions candidate-vetting and follow-up interfaces, but a stable portal workflow is not described here. |
+| API / stream | Unknown | Public endpoint and subscription details are sparse. |
+| Python / local tooling | Likely | The docs emphasize familiar Python science tools and local workflows. |
+| channel subscription | Yes | Focused channels are the core public concept. |
+| archive / bulk export | Unknown | No public bulk-export workflow is documented. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Unknown | The channel model could support it, but no lens-specific workflow is cited here. |
+| lensed SNe | Likely | Focused low-latency channels could support rapid transient triage. |
+| anomalous transients | Likely | Local inference and custom channel logic are attractive for anomaly searches. |
+| variable stars | Unknown | No dedicated variable-star workflow is documented here. |
+| solar system | Unknown | No dedicated solar-system workflow is documented here. |
+
+## Watch out for
+
+- Babamul currently has less public field-level detail than ALeRCE, Fink, Lasair, or Pitt-Google.
+- Use it as a channelized workflow candidate, not as a source of a documented global classifier.
+- For exact packet bytes, cutout APIs, or a stable class schema, prefer a service with those interfaces documented end to end.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- Babamul documentation: [https://docs.babamul.dev/](https://docs.babamul.dev/)
+- Babamul GitHub repository: [https://github.com/babamul/babamul](https://github.com/babamul/babamul)
+- Rubin Science Assembly, The Babamul Broker: [https://rubinobservatory.org/events/rubin-science-assembly-the-babamul-broker](https://rubinobservatory.org/events/rubin-science-assembly-the-babamul-broker)

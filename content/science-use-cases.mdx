@@ -1,0 +1,71 @@
+---
+title: Science Use Cases
+slug: /science-use-cases
+---
+
+This page maps science goals to broker interface requirements. It is not a performance ranking; it is a practical way to choose which broker pages to read first.
+
+## Summary
+
+| Science case | What matters most | Brokers to inspect first |
+| --- | --- | --- |
+| Lensed AGN | Host/context crossmatches, long-lived light curves, flexible filters, optional packet access. | ALeRCE, ANTARES, Fink, Lasair, Pitt-Google. |
+| Lensed SNe | Fast triage, cutouts, probabilistic or contextual classifications, stream/bulk review. | Fink, Pitt-Google, Lasair, ALeRCE. |
+| Anomalous transients | Custom features, low-assumption packet access, flexible filters, scalable batch or stream workflows. | Fink, AMPEL, ANTARES, Babamul, Pitt-Google. |
+| Variable stars | Longitudinal light curves, period/feature histories, contextual catalogs, object-level views. | ALeRCE, Fink, Lasair, POI Broker. |
+| Solar system | Moving-object focus, derived colors/light curves/properties, population outlier search. | SNAPS first; Pitt-Google or packet-focused workflows for custom analysis. |
+
+## Lensed AGN
+
+Lensed AGN searches usually depend on sky context and history more than on a single alert. Brokers with rich catalog context, object-level light curves, and programmable filters are the most natural starting points.
+
+| Broker | Why it belongs in the first pass |
+| --- | --- |
+| [ALeRCE](/brokers/alerce) | Crossmatched, classified object/light-curve records. |
+| [ANTARES](/brokers/antares) | Locus model with multiwavelength context and filter-defined tags. |
+| [Fink](/brokers/fink) | Alert-level tags, catalog matches, score fields, and bulk/stream paths. |
+| [Lasair](/brokers/lasair) | Sherlock context classes and SQL filtering over enriched objects. |
+| [Pitt-Google](/brokers/pitt-google) | Raw packet/archive access for teams building custom lens features. |
+
+## Lensed SNe
+
+Lensed-SN work usually starts by narrowing the full stream to a small follow-up list. Cutouts, latency, host context, and the ability to inspect the evidence behind a class label matter.
+
+| Broker | Why it belongs in the first pass |
+| --- | --- |
+| [Fink](/brokers/fink) | Stream access, science-module scores, and documented transfer workflows. |
+| [Pitt-Google](/brokers/pitt-google) | Packet fidelity, cutouts, archives, and machine-readable cloud access. |
+| [Lasair](/brokers/lasair) | SQL filters and context classes for fast host-aware triage. |
+| [ALeRCE](/brokers/alerce) | Early stamp classification plus later light-curve classification. |
+
+## Anomalous Transients
+
+Anomaly searches benefit from value-added features and the ability to question broker assumptions. The strongest workflows expose model ingredients, raw or near-raw records, or a programmable logic layer.
+
+| Broker | Why it belongs in the first pass |
+| --- | --- |
+| [Fink](/brokers/fink) | Multiple science-module outputs, anomaly-oriented scores, archive access. |
+| [AMPEL](/brokers/ampel) | Provenance-aware plugin framework for custom channels and reruns. |
+| [ANTARES](/brokers/antares) | Programmable filters over loci, tags, properties, and contextual history. |
+| [Babamul](/brokers/babamul) | Lightweight channelized stream design with local inference emphasis. |
+| [Pitt-Google](/brokers/pitt-google) | Raw packet and archive access when custom feature extraction is central. |
+
+## Variable Stars
+
+Variable-star work is usually object-history work. Prioritize light curves, feature histories, period behavior, crossmatches, and interfaces that expose evolving object state.
+
+| Broker | Why it belongs in the first pass |
+| --- | --- |
+| [POI Broker](/brokers/poi-broker) | Purpose-built downstream workflow for variable-star light curves and feature histories. |
+| [ALeRCE](/brokers/alerce) | Hierarchical light-curve classification and feature tables. |
+| [Fink](/brokers/fink) | Catalog crossmatches and tag/score fields useful for variable-star triage. |
+| [Lasair](/brokers/lasair) | Sherlock context classes, light-curve features, and SQL filters. |
+
+## Solar System
+
+Solar-system alerts are specialized enough that a domain broker is usually the right first stop. General packet or archive systems remain useful when a team wants independent derived-property pipelines.
+
+| Broker | Why it belongs in the first pass |
+| --- | --- |
+| [SNAPS](/brokers/snaps) | Solar-system derived properties, color/light-curve products, and outlier discovery. |
+| [Pitt-Google](/brokers/pitt-google) | Packet/archive access for custom solar-system pipelines if the required products are not already in SNAPS. |

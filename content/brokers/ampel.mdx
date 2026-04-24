@@ -1,0 +1,111 @@
+---
+title: AMPEL
+slug: /brokers/ampel
+summary: Modular platform for real-time and offline alert processing with explicit provenance tracking.
+status_summary: AMPEL is a full-stream Rubin broker and a well-documented processing framework; public end-user Rubin products are less concrete than the framework internals.
+aliases:
+  - Alert Management, Photometry, and Evaluation of Light Curves
+website: https://ampelproject.github.io/
+github:
+  - label: Ampel-interface
+    url: https://github.com/AmpelProject/Ampel-interface
+  - label: Ampel-core
+    url: https://github.com/AmpelProject/Ampel-core
+docs:
+  - label: AMPEL documentation
+    url: https://ampelproject.github.io/
+  - label: Rubin alerts and brokers overview
+    url: https://rubinobs.org/for-scientists/data-products/alerts-and-brokers
+papers:
+  - label: AMPEL paper (A&A 2019)
+    url: https://doi.org/10.1051/0004-6361/201935634
+api_reference: []
+access_methods:
+  - Python packages
+  - Plugin framework
+  - Real-time or offline pipelines
+open_source: verified-yes
+provides_cutouts: open-question
+provides_crossmatch: open-question
+provides_classification: open-question
+raw_alert_packet_access: open-question
+bulk_download: open-question
+science_tags:
+  - lensed-sne
+  - anomalous-transients
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "AMPEL is best read as a provenance-aware alert-processing framework: powerful for custom channels, less like a single public broker catalog."
+---
+
+## Short version
+
+AMPEL is a modular alert-processing system. Its main value is not a single public class label; it is the ability to configure reproducible channels that ingest alert data, build state, run science units, and preserve provenance for real-time and offline analysis.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Rubin lists AMPEL as a full-stream broker. |
+| Packet fidelity | Public AMPEL docs focus on framework processing, not a simple public raw-packet download service. |
+| Cutouts | Not documented as a standard public AMPEL user product. |
+| Value added | Channel-defined analysis units, catalog-match units, light-curve fitting units, provenance records, and downstream reactions. |
+| Serving shape | Python packages, configured processing tiers, plugin units, and channel-specific T2/T3 science records. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Framework-defined rather than broker-wide. Each channel chooses units and output products. |
+| Inputs | Datapoints, light curves, stocks, catalog matches, state summaries, and unit-specific resources. |
+| Model family | Depends on the configured units. Public examples include `T2SNCosmo` and `T2CatalogMatch`, but AMPEL can host many model or rule families. |
+| Output | T2/T3 records with unit-specific fields and provenance, not one global class column. |
+| State | Channel-specific and provenance-aware; real-time and offline reruns are part of the design. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| processing tiers | AMPEL separates alert ingestion and filtering from later science analysis through T0, T1, T2, and T3 processing concepts. |
+| channels | A channel is a configured science workflow. Different channels can run different cuts, models, catalog matches, and reactions. |
+| code layout | The public GitHub split is useful: `Ampel-core` is the Python core package, while `Ampel-interface` provides type-hinted abstract base classes for the system. |
+| units | Science logic is packaged as units. Public examples include catalog matching and supernova light-curve fitting units. |
+| provenance | AMPEL records which units ran and how they were configured, so later users can trace why a science record exists. |
+| real-time vs offline | The same framework can support live alert response and offline reruns, which matters for reproducibility. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Unknown | No single Rubin-era public portal is cited in this guide. |
+| API | Unknown | The public service API for Rubin users is not clear from the linked docs. |
+| Python / framework | Yes | AMPEL is distributed and documented as Python packages and interfaces. |
+| plugin/channel development | Yes | Channel configuration and contributed units are central to the system. |
+| archive / bulk export | Unknown | Public user-facing export workflows are not the focus of the cited docs. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Likely | Custom channels can combine long-timescale filters, catalog context, and provenance. |
+| lensed SNe | Likely | Real-time channels and light-curve fitting units are relevant for transient triage. |
+| anomalous transients | Likely | AMPEL is attractive when the collaboration wants to own the analysis code path. |
+| variable stars | Unknown | Possible through custom units, but not documented here as a standard public workflow. |
+| solar system | Unknown | Not documented here as a standard public workflow. |
+
+## Watch out for
+
+- AMPEL should not be compared to ALeRCE or Fink as if all three expose the same kind of public classifier.
+- It is strongest for teams that want configurable, provenance-aware pipelines; casual users may prefer brokers with simpler public portals and catalogs.
+- Public Rubin-facing service details are thinner than the framework documentation.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- AMPEL documentation homepage: [https://ampelproject.github.io/](https://ampelproject.github.io/)
+- AMPEL interface structure: [https://ampelproject.github.io/Ampel-interface/structure.html](https://ampelproject.github.io/Ampel-interface/structure.html)
+- AMPEL examples and contributed units: [https://ampelproject.github.io/Ampel-core/contribute.html](https://ampelproject.github.io/Ampel-core/contribute.html)
+- AMPEL legacy example views: [https://ampelproject.github.io/Ampel-core/legacy.html](https://ampelproject.github.io/Ampel-core/legacy.html)
+- AMPEL paper: [https://doi.org/10.1051/0004-6361/201935634](https://doi.org/10.1051/0004-6361/201935634)
+- AMPEL core repo: [https://github.com/AmpelProject/Ampel-core](https://github.com/AmpelProject/Ampel-core)
+- AMPEL interface repo: [https://github.com/AmpelProject/Ampel-interface](https://github.com/AmpelProject/Ampel-interface)

@@ -1,0 +1,18 @@
+---
+title: Broker Pages
+slug: /brokers
+---
+
+import BrokerDirectory from '@site/src/components/BrokerDirectory';
+
+This is the entry point for broker-specific detail. The site keeps one page per broker because the important distinctions are not just "has classifications" or "has crossmatches"; they are how each system receives, transforms, stores, and serves Rubin alerts.
+
+Use the [comparison table](/comparison) for a fast scan, the [Rubin interface guide](/rubin-interface) for packet/classifier context, and the [glossary](/glossary) for terms used across the site.
+
+Broker types in this guide:
+
+- Full-stream brokers receive the Rubin alert stream directly and redistribute, enrich, or archive alert information for users.
+- Downstream brokers start from a subset or another broker's stream and focus on a specific science domain.
+- Framework-style brokers may be powerful without exposing one uniform public classification table.
+
+<BrokerDirectory />

@@ -1,0 +1,104 @@
+---
+title: SNAPS
+slug: /brokers/snaps
+summary: Downstream broker focused on solar-system observations, derived properties, and outlier discovery.
+status_summary: SNAPS is a downstream, solar-system-focused broker with a canonical paper and clear science role; public API and live-service details are still concise.
+aliases:
+  - Solar System Notification Alert Processing System
+website: https://ui.adsabs.harvard.edu/abs/2023AJ....165..111T/abstract
+github: []
+docs:
+  - label: Rubin alerts and brokers overview
+    url: https://rubinobs.org/for-scientists/data-products/alerts-and-brokers
+  - label: "Rubin Science Assembly: The SNAPS Broker"
+    url: https://rubinobservatory.org/events/rubin-science-assembly-the-snaps-broker
+papers:
+  - label: Trilling et al. (2023)
+    url: https://ui.adsabs.harvard.edu/abs/2023AJ....165..111T/abstract
+  - label: Gowanlock et al. (2024)
+    url: https://doi.org/10.3847/1538-3881/ad4da5
+api_reference: []
+access_methods:
+  - Web portal
+  - API (planned)
+open_source: open-question
+provides_cutouts: open-question
+provides_crossmatch: open-question
+provides_classification: open-question
+raw_alert_packet_access: likely-no
+bulk_download: open-question
+science_tags:
+  - solar-system
+confidence: likely-needs-confirmation
+last_updated: 2026-04-24
+notes: "SNAPS is solar-system-centric: it aggregates observations, derives physical and light-curve properties, and searches for unusual objects or populations."
+---
+
+## Short version
+
+SNAPS is a downstream broker for solar-system science. It is not trying to be a broad transient classifier; it is designed to collect solar-system observations, compute derived properties, and identify outliers.
+
+## How it uses Rubin alerts
+
+| Topic | Plain-English answer |
+| --- | --- |
+| Stream role | Downstream broker focused on solar-system alerts. |
+| Packet fidelity | Public descriptions emphasize derived object products rather than raw packet redistribution. |
+| Cutouts | User-facing cutout access is not documented publicly. |
+| Value added | Derived colors, light-curve properties, physical properties, object favorites, and outlier searches. |
+| Serving shape | Web portal and planned API for object-level solar-system products. |
+
+## Classifier and context
+
+| Aspect | Detail |
+| --- | --- |
+| Logic | Derived-property and outlier discovery workflow, not a broad transient taxonomy. |
+| Inputs | Aggregated solar-system observations from Rubin, ZTF, and other surveys, plus object histories. |
+| Model family | Public sources emphasize automatic physical-property derivation and unsupervised outlier scoring rather than a named supervised classifier. |
+| Output | Object-level derived properties, unusual-object alerts, and population outlier information. |
+| State | Object/history-level; scientific value grows as observations accumulate. |
+
+## Technical notes
+
+| Area | Detail |
+| --- | --- |
+| domain | SNAPS is built for solar-system objects, where long-lived object histories matter more than single transient alerts. |
+| inputs | Public sources describe combining observations from Rubin, ZTF, and other surveys. |
+| first data release | The 2023 paper presents SNAPShot1: 5,458,459 ZTF observations of 31,693 asteroids from 2018 July to 2020 May. |
+| derived layer | The broker computes colors, rotation/light-curve properties, and other physical or population-level quantities. |
+| outliers | The key classification-like product is unusual-object or unusual-population discovery. The 2024 outlier paper uses unsupervised scoring over SNAPShot1, four outlier metrics, and many feature-space combinations. |
+| scale note | The 2024 outlier paper reports monthly population outlier rankings at Rubin scale using four Nvidia A100 GPUs. Treat that as a published benchmark, not a public API promise. |
+| serving style | The public story is object/product oriented, with a portal and planned API rather than raw packet delivery. |
+
+## How to use it
+
+| Mode | Status | Notes |
+| --- | --- | --- |
+| web UI | Yes | Public descriptions include a web portal workflow. |
+| API | Likely | API support is described as planned or forthcoming in public material. |
+| stream | Limited | SNAPS is downstream; public docs emphasize object products more than stream subscription. |
+| Python client | Unknown | No dedicated client is documented in this guide. |
+| archive / bulk export | Unknown | Population-scale export details are not documented publicly. |
+
+## Good fits
+
+| Science case | Fit | Why |
+| --- | --- | --- |
+| lensed AGN | Limited | SNAPS is solar-system specific. |
+| lensed SNe | Limited | SNAPS is solar-system specific. |
+| anomalous transients | Limited | It performs outlier discovery, but within the solar-system domain. |
+| variable stars | Limited | Variable-star support is not the stated goal. |
+| solar system | Yes | This is the broker's explicit science target. |
+
+## Watch out for
+
+- Use SNAPS for solar-system derived products and outliers, not general transient classification.
+- Public sources are concise on live endpoint, API schema, and export mechanics.
+- Raw Rubin packet access is not the product SNAPS is publicly framed around.
+
+## Sources
+
+- Rubin Observatory, alerts and brokers: [https://rubinobs.org/for-scientists/data-products/alerts-and-brokers](https://rubinobs.org/for-scientists/data-products/alerts-and-brokers)
+- Rubin Science Assembly, The SNAPS Broker: [https://rubinobservatory.org/events/rubin-science-assembly-the-snaps-broker](https://rubinobservatory.org/events/rubin-science-assembly-the-snaps-broker)
+- Trilling et al. (2023): [https://ui.adsabs.harvard.edu/abs/2023AJ....165..111T/abstract](https://ui.adsabs.harvard.edu/abs/2023AJ....165..111T/abstract)
+- Gowanlock et al. (2024): [https://doi.org/10.3847/1538-3881/ad4da5](https://doi.org/10.3847/1538-3881/ad4da5)

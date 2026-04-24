@@ -1,0 +1,80 @@
+.wrapper {
+  display: grid;
+  gap: 1rem;
+}
+
+.controls {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  padding: 1rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 1rem;
+  background: var(--wiki-surface);
+}
+
+.control {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.control input,
+.control select {
+  min-height: 2.7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--wiki-border-strong);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--wiki-ink);
+}
+
+.resultCount {
+  margin: 0;
+  color: var(--wiki-muted);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--wiki-border);
+  border-radius: 1rem;
+  background: var(--wiki-surface);
+  box-shadow: 0 18px 44px rgba(12, 34, 44, 0.08);
+}
+
+.table {
+  width: 100%;
+  min-width: 1200px;
+  margin: 0;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+}
+
+.brokerLink {
+  font-weight: 700;
+}
+
+.linkStack {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.missing {
+  color: var(--wiki-muted);
+  font-style: italic;
+}
+
+.emptyState {
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: rgba(179, 88, 17, 0.08);
+  color: var(--wiki-ink);
+}
